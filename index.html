@@ -36,6 +36,34 @@
 .project-detail p{font-size:.95rem;margin:12px 0 0}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.project-card{min-height:auto;padding:20px}}
 @media print{.project-filters,.project-card summary{display:none}.project-grid{display:block}.project-card{break-inside:avoid;margin-bottom:12px}.project-card details:not([open])>.project-detail{display:block!important}}
+
+/* Persistent, responsive navigation */
+html{scroll-padding-top:var(--header-offset,84px)}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);box-shadow:0 3px 18px rgba(23,25,54,.07);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{min-height:66px}
+header nav a{position:relative;display:flex;align-items:center;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+header nav a[aria-current="location"]{color:var(--purple);border-bottom-color:var(--purple)}
+@media(max-width:760px){
+ header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:10px clamp(10px,4vw,24px) 0}
+ header .brand{padding:0 4px 6px}
+ header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;justify-content:stretch}
+ header nav a{justify-content:center;font-size:clamp(.65rem,2.9vw,.9rem);padding:9px 0 10px;min-height:42px}
+}
+@media(max-width:760px) and (orientation:landscape){header .wrap{display:flex;padding-block:5px;min-height:52px}header .brand{padding:0}header nav{display:flex;gap:12px}header nav a{padding:7px 0;min-height:0}}
+/* Conceptual flows are independent of external libraries. */
+.case-flow{margin:0 0 18px;padding:12px;background:#f8f8fd;border:1px solid #e4e3ef;border-radius:10px}
+.case-flow figcaption{font-size:.72rem;line-height:1.35;color:var(--muted);font-weight:750;margin:0 0 10px;letter-spacing:.035em;text-transform:uppercase}
+.flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0;align-items:stretch}
+.flow-step{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:80px;padding:8px 6px;background:white;border:1px solid #d9d6ef;border-radius:7px;text-align:center;overflow-wrap:anywhere}
+.flow-step:not(:last-child)::after{content:"›";position:absolute;top:50%;right:-11px;transform:translateY(-52%);font-size:1.2rem;line-height:1;color:var(--purple);font-weight:800}
+.flow-step strong{font-size:.77rem;line-height:1.3;color:#3f3294}
+.flow-step small{font-size:.67rem;line-height:1.3;color:var(--muted);margin-top:4px}
+.flow-step:last-child{background:#eeebff;border-color:#d4cbfc}
+.flow-step.pending{border-style:dashed;background:white}
+.flow-step.pending strong{color:var(--muted)}
+.case-flow.proposed .flow-step{border-style:dashed}
+@media(max-width:400px){.flow-steps{grid-template-columns:1fr;gap:12px}.flow-step{min-height:0;padding:9px 12px;text-align:left;display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}.flow-step small{margin:0}.flow-step:not(:last-child)::after{content:"↓";top:auto;right:50%;bottom:-13px;transform:translateX(50%);font-size:.9rem}}
+@media print{.case-flow{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -51,48 +79,64 @@
 <div class="project-top"><span class="project-category">Systems integration</span><span class="project-period">2026</span></div>
 <h3>Designing integrations under API constraints</h3><p class="project-meta">Aurum <span>·</span> Product analysis</p>
 <p class="project-summary">Balancing CRM API limits, cross-system events and operational requirements.</p><ul class="tech-tags" aria-label="Technical context"><li>REST APIs</li><li>CRM integrations</li><li>Datadog notebooks</li><li>Event volumes</li></ul>
+<figure class="case-flow"><figcaption>Integration analysis flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Map system events</strong><small>Use cases and volumes</small></li><li class="flow-step"><strong>Compare CRM limits</strong><small>API capacity vs. demand</small></li><li class="flow-step"><strong>Define requirements</strong><small>Business rules and trade-offs</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Senior Product Manager · Discovery and technical product decisions</dd><dt>Problem</dt><dd>Multiple products and internal systems needed to exchange data with a CRM. Event volumes and different API limits created a risk of exceeding the capacity available to the business.</dd><dt>Approach</dt><dd>Mapped use cases by API, compared processing volumes and endpoint limits, and discussed business-rule optimization with engineering before defining integration requirements.</dd><dt>My contribution</dt><dd>Connected operational use cases, business priorities and technical constraints; used a Datadog notebook to present the analysis and align stakeholders on trade-offs.</dd><dt>Outcome</dt><dd>Made API limits, processing demand and affected use cases visible together, supporting more informed decisions about integration design and processing cost.</dd></dl>
 </div></details></article><article class="project-card" data-group="product" id="project-identity">
 <div class="project-top"><span class="project-category">SaaS product design</span><span class="project-period">2024–2025</span></div>
 <h3>Contact identity beyond email</h3><p class="project-meta">RD Station <span>·</span> Product initiative</p>
 <p class="project-summary">Reconsidering email-dependent contact identity for multichannel marketing workflows.</p><ul class="tech-tags" aria-label="Technical context"><li>Contact data model</li><li>E.164</li><li>Identity resolution</li><li>WhatsApp / SMS</li></ul>
+<figure class="case-flow"><figcaption>Contact model design flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Capture contact data</strong><small>Email and/or phone</small></li><li class="flow-step"><strong>Resolve identity</strong><small>E.164 and duplicate rules</small></li><li class="flow-step"><strong>Enable use cases</strong><small>Multichannel contact workflows</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Product Manager · Contact management</dd><dt>Problem</dt><dd>An email-centric contact model limited the ability to represent and reach customers who use phone-based channels.</dd><dt>Approach</dt><dd>Worked through phone number standardization, flexible contact creation, identity and duplicate-handling requirements, considering the implications for existing workflows and integrations.</dd><dt>My contribution</dt><dd>Translated multichannel customer needs into business rules and product requirements that engineering could evaluate against the existing model.</dd><dt>Outcome</dt><dd>Supported the evolution of contact-management capabilities toward multichannel use cases.</dd></dl>
 </div></details></article><article class="project-card" data-group="product" id="project-segmentation">
 <div class="project-top"><span class="project-category">Product analytics</span><span class="project-period">2024–2025</span></div>
 <h3>Improving segmentation for marketing automation</h3><p class="project-meta">RD Station <span>·</span> Delivered initiative</p>
 <p class="project-summary">Using product evidence to prioritize reliability, usability and the segmentation experience.</p><ul class="tech-tags" aria-label="Technical context"><li>Product analytics</li><li>Segmentation</li><li>Query performance</li><li>Customer data</li></ul>
+<figure class="case-flow"><figcaption>Product improvement flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Collect evidence</strong><small>Usage and reliability signals</small></li><li class="flow-step"><strong>Prioritize changes</strong><small>Customer and technical needs</small></li><li class="flow-step"><strong>Improve experience</strong><small>Editor and query modernization</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Product Manager · Product discovery and prioritization</dd><dt>Problem</dt><dd>Customer segmentation is fundamental to marketing automation; performance and reliability problems can prevent teams from confidently using audience filters.</dd><dt>Approach</dt><dd>Used product usage and reliability signals to prioritize improvements to segmentation and worked with engineering on the editor and query experience.</dd><dt>My contribution</dt><dd>Aligned the product improvements with customer needs and the technical work required to make segmentation more reliable.</dd><dt>Outcome</dt><dd>Improved the segmentation experience through an evidence-informed modernization initiative.</dd></dl>
 </div></details></article><article class="project-card" data-group="ai" id="project-legacy">
 <div class="project-top"><span class="project-category">Applied AI</span><span class="project-period">2026</span></div>
 <h3>AI-assisted discovery of a legacy system</h3><p class="project-meta">Professional practice <span>·</span> Initial documentation</p>
 <p class="project-summary">Using repository analysis to document the behavior and dependencies of a business-critical product.</p><ul class="tech-tags" aria-label="Technical context"><li>Claude</li><li>Git repositories</li><li>Data models</li><li>Business rules</li></ul>
+<figure class="case-flow"><figcaption>AI-assisted discovery flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Git repository</strong><small>Source and data objects</small></li><li class="flow-step"><strong>Claude analysis</strong><small>Rules, screens and dependencies</small></li><li class="flow-step pending"><strong>Business review</strong><small>Planned validation and tests</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Product Manager · System discovery and documentation</dd><dt>Problem</dt><dd>A business-critical legacy product required significant changes, but existing documentation provided limited visibility into business rules and cross-feature dependencies.</dd><dt>Approach</dt><dd>Used Claude to analyze the Git repository and organize an initial documentation set by responsibility, affected screens, user roles and related data objects.</dd><dt>My contribution</dt><dd>Designed documentation for business readers and connected operational workflows to data-model relationships so that stakeholders could review potential impacts.</dd><dt>Outcome</dt><dd>Produced an initial map of responsibilities and data dependencies. Business validation and hands-on tests were planned as the next step; the AI-generated documentation was not treated as verified ground truth.</dd></dl>
 </div></details></article><article class="project-card" data-group="ai" id="project-dashboard">
 <div class="project-top"><span class="project-category">AI-assisted product operations</span><span class="project-period">2026</span></div>
 <h3>A decision-oriented product operations dashboard</h3><p class="project-meta">Personal workflow <span>·</span> Personal workflow</p>
 <p class="project-summary">Organizing daily information around projects, decisions and dependencies rather than activity volume.</p><ul class="tech-tags" aria-label="Technical context"><li>Claude</li><li>Email and calendar</li><li>Slack</li><li>Notion and Jira</li></ul>
+<figure class="case-flow"><figcaption>Decision-support flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Work signals</strong><small>Email, calendar, Slack, Jira, Notion</small></li><li class="flow-step"><strong>Claude synthesis</strong><small>Group by project and objective</small></li><li class="flow-step"><strong>Decision dashboard</strong><small>My decisions / others’ decisions</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Product Manager · Workflow design</dd><dt>Problem</dt><dd>Relevant decisions, project updates and follow-ups were distributed across communication channels, documents, meetings and issue trackers.</dd><dt>Approach</dt><dd>Built a Claude-assisted monitoring workflow that groups information by project and objective, then separates decisions that depend on me from those owned by others.</dd><dt>My contribution</dt><dd>Designed the daily output around decision ownership and project context rather than a generic activity summary.</dd><dt>Outcome</dt><dd>Created a practical decision-support view for weekly product operations, helping organize priorities, dependencies and follow-ups.</dd></dl>
 </div></details></article><article class="project-card" data-group="ai" id="project-nlp">
 <div class="project-top"><span class="project-category">Data science and NLP</span><span class="project-period">2019–2021</span></div>
 <h3>Risk signals in public procurement documents</h3><p class="project-meta">Data Science Brigade <span>·</span> Delivered solution</p>
 <p class="project-summary">Applying natural language processing to surface potentially relevant patterns for auditors.</p><ul class="tech-tags" aria-label="Technical context"><li>NLP</li><li>Document analysis</li><li>Risk signals</li><li>Public procurement</li></ul>
+<figure class="case-flow"><figcaption>Audit support flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>Procurement documents</strong><small>Unstructured text</small></li><li class="flow-step"><strong>NLP analysis</strong><small>Surface risk patterns</small></li><li class="flow-step"><strong>Auditor review</strong><small>Prioritize documents for review</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Product Data Manager</dd><dt>Problem</dt><dd>Auditors needed ways to analyze large volumes of public procurement documents and identify potentially relevant risk patterns.</dd><dt>Approach</dt><dd>Worked on an NLP solution that analyzed procurement documents and surfaced patterns for further review.</dd><dt>My contribution</dt><dd>Connected the auditing workflow with product and data requirements to support the development of a usable risk-signaling solution.</dd><dt>Outcome</dt><dd>Supported more efficient and comprehensive audits by helping users identify documents requiring further attention.</dd></dl>
 </div></details></article><article class="project-card" data-group="research" id="project-ontonas">
 <div class="project-top"><span class="project-category">Ontology engineering</span><span class="project-period">2026</span></div>
 <h3>OntoNAS: ontology for neural architecture search</h3><p class="project-meta">UFRGS / Ontobras <span>·</span> Conference presentation</p>
 <p class="project-summary">Formalizing concepts and relationships in Neural Architecture Search using an ontological foundation.</p><ul class="tech-tags" aria-label="Technical context"><li>UFO</li><li>gUFO / UFO-B</li><li>OWL</li><li>HermiT</li><li>Competency questions</li></ul>
+<figure class="case-flow"><figcaption>Ontology research flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>NAS domain</strong><small>Concepts and questions</small></li><li class="flow-step"><strong>UFO-based ontology</strong><small>Formal representation in OWL</small></li><li class="flow-step"><strong>Validation</strong><small>Competency questions and HermiT</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Research co-author</dd><dt>Problem</dt><dd>Neural Architecture Search has a complex terminology and domain structure that can benefit from explicit conceptual representation.</dd><dt>Approach</dt><dd>Contributed to a UFO-based ontology for NAS, with competency questions and reasoning as part of the ontology validation approach.</dd><dt>My contribution</dt><dd>Co-authored the research and contributed to the conceptual foundation of the ontology.</dd><dt>Outcome</dt><dd>The work, “OntoNAS: A UFO-Based Ontology for Neural Architecture Search,” was presented at Ontobras 2026.</dd></dl><p><a href="https://www.inf.ufrgs.br/ontobras/pt/19o-seminario-de-pesquisa-em-ontologias-no-brasil-ontobras-2026/" target="_blank" rel="noopener noreferrer">Conference website</a></p>
 </div></details></article><article class="project-card" data-group="research" id="project-ai-risk">
 <div class="project-top"><span class="project-category">Responsible AI</span><span class="project-period">2026–Present</span></div>
 <h3>Formalizing AI risks for system verification</h3><p class="project-meta">UFRGS · Master's research in progress</p>
 <p class="project-summary">Exploring how evidence about AI risks can inform machine-interpretable requirements and verification methods.</p><ul class="tech-tags" aria-label="Technical context"><li>Risk ontologies</li><li>IEEE 7007 / P7007.1</li><li>Knowledge graphs</li><li>Symbolic verification</li></ul>
+<figure class="case-flow proposed"><figcaption>Proposed research flow</figcaption><ol class="flow-steps"><li class="flow-step"><strong>AI risk evidence</strong><small>Documented risks</small></li><li class="flow-step"><strong>Risk ontology</strong><small>Formalize concepts and constraints</small></li><li class="flow-step"><strong>Verification approach</strong><small>Explore symbolic evaluation</small></li></ol></figure>
+
 <details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
 <dl><dt>My role</dt><dd>Master's researcher · Responsible AI and ontologies</dd><dt>Problem</dt><dd>Ethical principles and documented AI risks are not always expressed in a form that can directly support system requirements or verification.</dd><dt>Research approach</dt><dd>Investigate how risk evidence can be represented in an ontology and how that representation may support requirements, constraints and symbolic evaluation of AI system behavior.</dd><dt>My contribution</dt><dd>Develop the research problem, investigate relevant ontologies and verification approaches, and contribute to the IEEE P7007.1 Identification and Analysis subgroup.</dd><dt>Current status</dt><dd>Research in progress. The proposed verification approach is not presented as an implemented or empirically validated solution.</dd></dl>
 </div></details></article></div></div></section>
@@ -163,6 +207,26 @@
    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
    projects.forEach(project => project.hidden = category !== 'all' && project.dataset.group !== category);
  }));
+})();
+
+(() => {
+ const header = document.querySelector('header');
+ const links = [...header.querySelectorAll('nav a')];
+ const sections = links.map(link=>document.querySelector(link.hash));
+ function resize(){document.documentElement.style.setProperty('--header-offset',(header.offsetHeight+12)+'px')}
+ function highlight(){
+   const boundary=header.getBoundingClientRect().bottom+24;
+   let current=-1;
+   sections.forEach((section,i)=>{if(section && section.getBoundingClientRect().top<=boundary)current=i});
+   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current=sections.length-1;
+   links.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+ }
+ let scheduled=false;
+ function update(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;highlight()})}
+ resize();highlight();
+ window.addEventListener('scroll',update,{passive:true});
+ window.addEventListener('resize',()=>{resize();update()},{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(()=>{resize();update()}).observe(header);
 })();
 </script>
 </body>
