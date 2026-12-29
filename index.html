@@ -1,311 +1,169 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Curriculum Vitae Interativo • Karina Moura</title>
-    <meta name="description" content="CV interativo de Karina Moura — Senior Product Manager, Ética em IA, Inteligência de Mercado."/>
-    <!-- Importa o Tailwind CSS para o estilo -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        :root {
-            --bg: #0f1021;
-            --surface: #ffffff;
-            --muted: #f6f7fb;
-            --ink: #181a1f;
-            --ink-2: #4a4f5a;
-            --primary: #6a4cff;
-            --accent: #19c6c9;
-            --radius: 16px;
-            --shadow: 0 8px 24px rgba(16, 20, 40, .12);
-            --space: clamp(1rem, 2.5vw, 1.75rem);
-            --maxw: 1100px;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--ink);
-            background-color: #fff;
-            line-height: 1.55;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karina Moura | Product &amp; Technology Portfolio</title>
+<meta name="description" content="Technical product portfolio of Karina Moura: real case studies in SaaS, systems integration, data-informed product decisions, applied AI and ontology research.">
+<meta name="theme-color" content="#171936">
+<style>
+:root{--ink:#182036;--muted:#526176;--bg:#f7f8fc;--paper:#fff;--line:#dce1ed;--purple:#6546de;--dark:#171936;--teal:#7ce0d9;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--purple);text-underline-offset:3px}a:hover{color:#4430a1}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}.wrap{max-width:var(--max);margin:auto;padding-inline:clamp(20px,5vw,48px)}header{background:var(--paper);border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:65px;flex-wrap:wrap;padding-block:12px}.brand{font-size:1.04rem;font-weight:760;color:var(--ink);text-decoration:none}.brand:before{content:"";display:inline-block;width:12px;height:12px;background:linear-gradient(135deg,var(--purple),#1ba8ac);border-radius:4px;margin-right:9px}nav{display:flex;gap:clamp(11px,2.5vw,26px);flex-wrap:wrap}nav a{font-size:.9rem;color:var(--muted);text-decoration:none;font-weight:600}nav a:hover{color:var(--purple)}.hero{background:linear-gradient(130deg,#111225,#242547);color:#fff;padding:clamp(56px,8vw,100px) 0}.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}.eyebrow{font-weight:650;color:var(--teal);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.055em;line-height:1.01;margin:0 0 15px}.hero h2{font-size:clamp(1.25rem,2.5vw,1.65rem);font-weight:570;line-height:1.4;margin:0 0 18px;color:#e2e3fd}.hero p:not(.eyebrow){max-width:650px;color:#d7d8ea;margin:0 0 24px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-block;padding:11px 19px;border-radius:8px;text-decoration:none;font-weight:650;line-height:1.3}.primary{background:#fff;color:var(--dark)}.primary:hover{background:var(--teal);color:var(--dark)}.secondary{border:1px solid #9192b0;color:#fff}.secondary:hover{color:var(--teal);border-color:var(--teal)}.hero-aside{border-left:1px solid #5d5d7c;padding-left:28px}.hero-aside dl{margin:0}.hero-aside dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#adbed7;font-weight:650}.hero-aside dd{margin:2px 0 18px;color:#fff;font-weight:560}.hero-aside dd:last-child{margin-bottom:0}main section{padding:clamp(38px,6vw,65px) 0}main section+section{border-top:1px solid var(--line)}.section-title{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.035em;line-height:1.2;margin:0 0 23px}.intro{max-width:800px;margin:0 0 24px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:13px;padding:23px;background:var(--paper)}.card h3{font-size:1.05rem;margin:0 0 8px}.card p{font-size:.96rem;color:var(--muted);margin:0}.card .category{color:var(--purple);font-size:.75rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px}.timeline{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}.timeline-nav{display:grid;gap:8px}.job-button{text-align:left;border:1px solid transparent;background:transparent;border-radius:9px;padding:12px 15px;font:inherit;color:var(--ink);cursor:pointer}.job-button strong,.job-button span{display:block}.job-button span{font-size:.82rem;color:var(--muted);font-weight:400}.job-button:hover{background:#efeffa}.job-button[aria-selected=true]{background:#eeebff;border-color:#d7cffd;color:#432dc0}.job-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,34px);min-height:290px}.job-panel h3{font-size:1.5rem;margin:0;letter-spacing:-.03em}.role{font-weight:650;margin:4px 0 3px}.date{color:var(--muted);font-size:.9rem;margin:0 0 20px}.job-panel ul{padding-left:20px;margin:10px 0 0}.job-panel li+li{margin-top:9px}.job-panel h4{margin:22px 0 0;font-size:1.05rem}.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.research-grid .card p+p{margin-top:12px}.research-grid h3{line-height:1.3}.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}.list li{border-bottom:1px solid var(--line);padding:0 0 12px}.list li:last-child{border:0;padding:0}.list strong{display:block}.list span{color:var(--muted);font-size:.94rem}.contact{background:#eeebff}.contact p{margin:0 0 18px;color:var(--muted)}.contact .primary{background:var(--purple);color:white}.contact .secondary{color:var(--purple);border-color:var(--purple)}footer{background:#171936;color:#c8cce3;padding:24px 0;font-size:.87rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}footer a{color:#ddd7ff}.job-panel[hidden]{display:none}
+@media(max-width:760px){.hero-grid,.timeline,.research-grid{grid-template-columns:1fr;gap:20px}.hero-aside{border-left:0;border-top:1px solid #5d5d7c;padding:20px 0 0}.hero-aside dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.hero-aside dd{margin-bottom:12px}.cards{grid-template-columns:1fr}.timeline-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.job-panel{min-height:auto}header nav{gap:14px}}
+@media(max-width:380px){.timeline-nav,.hero-aside dl{grid-template-columns:1fr}.hero-aside dd{margin:0 0 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.actions,.timeline-nav,footer{display:none}.hero,.contact{background:#fff;color:#182036;padding:20px 0}.hero h2,.hero p:not(.eyebrow),.hero-aside dd,.hero-aside dt{color:#182036}.hero-grid,.timeline,.cards,.research-grid{display:block}.hero-aside{border:0;padding:0}.job-panel[hidden]{display:block}.job-panel,.card{break-inside:avoid;margin-bottom:10px}main section{padding:20px 0}}
 
-        a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        a:hover {
-            text-decoration: underline;
-            color: var(--accent);
-        }
-
-        .wrap {
-            max-width: var(--maxw);
-            margin: 0 auto;
-            padding: 0 var(--space);
-        }
-
-        .timeline-container {
-            position: relative;
-        }
-        
-        @media (min-width: 768px) {
-            .timeline-container::before {
-                content: "";
-                position: absolute;
-                left: 260px;
-                top: 0;
-                bottom: 0;
-                width: 2px;
-                background-color: #ddd;
-            }
-        }
-    </style>
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 23px}
+.project-filters button{border:1px solid var(--line);border-radius:7px;padding:8px 13px;background:var(--paper);color:var(--muted);font:inherit;font-size:.87rem;font-weight:650;cursor:pointer}
+.project-filters button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.project-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:24px;display:flex;flex-direction:column;min-height:290px}
+.project-card[hidden]{display:none}
+.project-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.project-category{font-size:.75rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:var(--purple)}
+.project-period{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.project-card h3{font-size:1.35rem;letter-spacing:-.025em;line-height:1.3;margin:0 0 5px}
+.project-meta{font-size:.84rem;color:var(--muted);margin:0 0 12px}.project-meta span{margin:0 3px}
+.project-summary{font-size:.97rem;margin:0 0 14px}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
+.tech-tags li{font-size:.76rem;background:#f2f2fa;border:1px solid #e4e3ef;border-radius:5px;padding:3px 7px;color:#3f475d}
+.project-card details{border-top:1px solid var(--line);padding-top:13px;margin-top:auto}
+.project-card summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--purple)}
+.project-card summary::-webkit-details-marker{display:none}
+.project-card details[open] summary span{transform:rotate(45deg)}
+.project-detail dl{margin:16px 0 0}.project-detail dt{font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.025em;color:var(--ink);margin:15px 0 3px}.project-detail dd{margin:0;color:var(--muted);font-size:.94rem}
+.project-detail p{font-size:.95rem;margin:12px 0 0}
+@media(max-width:760px){.project-grid{grid-template-columns:1fr}.project-card{min-height:auto;padding:20px}}
+@media print{.project-filters,.project-card summary{display:none}.project-grid{display:block}.project-card{break-inside:avoid;margin-bottom:12px}.project-card details:not([open])>.project-detail{display:block!important}}
+</style>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans">
-    
-    <!-- Barra de navegação fixa com efeito blur -->
-    <header class="sticky top-0 z-50 backdrop-blur-sm bg-white bg-opacity-70 border-b border-gray-200">
-        <div class="wrap flex items-center justify-between h-16">
-            <div class="flex items-center space-x-2 font-extrabold text-lg">
-                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#6a4cff] via-[#7b5bff] to-[#19c6c9]"></div>
-                <div>Karina Moura</div>
-            </div>
-            <nav>
-                <a class="px-4 py-2 rounded-xl text-white bg-purple-600 hover:bg-purple-700 transition duration-300 shadow-lg" href="#contact">Contato</a>
-            </nav>
-        </div>
-    </header>
+<body>
+<header><div class="wrap"><a class="brand" href="#top">Karina Moura</a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<section class="hero" id="top"><div class="wrap hero-grid">
+<div><p class="eyebrow">Product strategy · SaaS · Responsible AI</p><h1>Karina Moura</h1><h2>Senior Product Manager</h2><p>I work at the intersection of product strategy, software and business operations. Here is a selection of real projects that show how I approach complex systems, make technical trade-offs and translate evidence into product decisions.</p><div class="actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn secondary" href="https://www.linkedin.com/in/kvmoura/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+<aside class="hero-aside"><dl><dt>Currently</dt><dd>Senior Product Manager · Aurum</dd><dt>Research</dt><dd>Master's student · UFRGS</dd><dt>Standards</dt><dd>IEEE P7007.1 working group</dd><dt>Based in</dt><dd>Porto Alegre, Brazil</dd></dl></aside>
+</div></section>
+<main>
+<section id="projects"><div class="wrap"><h2 class="section-title">Selected projects</h2><p class="intro">Case studies from my professional work, personal workflows and academic research. Technical context is included to clarify the decisions involved, not to imply sole engineering ownership.</p>
+<div class="project-filters" role="group" aria-label="Filter projects">
+<button type="button" aria-pressed="true" data-filter="all">All projects</button><button type="button" aria-pressed="false" data-filter="product">Product &amp; SaaS</button><button type="button" aria-pressed="false" data-filter="integration">Integrations</button><button type="button" aria-pressed="false" data-filter="ai">Applied AI</button><button type="button" aria-pressed="false" data-filter="research">Research</button></div><div class="project-grid"><article class="project-card" data-group="integration" id="project-integration">
+<div class="project-top"><span class="project-category">Systems integration</span><span class="project-period">2026</span></div>
+<h3>Designing integrations under API constraints</h3><p class="project-meta">Aurum <span>·</span> Product analysis</p>
+<p class="project-summary">Balancing CRM API limits, cross-system events and operational requirements.</p><ul class="tech-tags" aria-label="Technical context"><li>REST APIs</li><li>CRM integrations</li><li>Datadog notebooks</li><li>Event volumes</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Senior Product Manager · Discovery and technical product decisions</dd><dt>Problem</dt><dd>Multiple products and internal systems needed to exchange data with a CRM. Event volumes and different API limits created a risk of exceeding the capacity available to the business.</dd><dt>Approach</dt><dd>Mapped use cases by API, compared processing volumes and endpoint limits, and discussed business-rule optimization with engineering before defining integration requirements.</dd><dt>My contribution</dt><dd>Connected operational use cases, business priorities and technical constraints; used a Datadog notebook to present the analysis and align stakeholders on trade-offs.</dd><dt>Outcome</dt><dd>Made API limits, processing demand and affected use cases visible together, supporting more informed decisions about integration design and processing cost.</dd></dl>
+</div></details></article><article class="project-card" data-group="product" id="project-identity">
+<div class="project-top"><span class="project-category">SaaS product design</span><span class="project-period">2024–2025</span></div>
+<h3>Contact identity beyond email</h3><p class="project-meta">RD Station <span>·</span> Product initiative</p>
+<p class="project-summary">Reconsidering email-dependent contact identity for multichannel marketing workflows.</p><ul class="tech-tags" aria-label="Technical context"><li>Contact data model</li><li>E.164</li><li>Identity resolution</li><li>WhatsApp / SMS</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Product Manager · Contact management</dd><dt>Problem</dt><dd>An email-centric contact model limited the ability to represent and reach customers who use phone-based channels.</dd><dt>Approach</dt><dd>Worked through phone number standardization, flexible contact creation, identity and duplicate-handling requirements, considering the implications for existing workflows and integrations.</dd><dt>My contribution</dt><dd>Translated multichannel customer needs into business rules and product requirements that engineering could evaluate against the existing model.</dd><dt>Outcome</dt><dd>Supported the evolution of contact-management capabilities toward multichannel use cases.</dd></dl>
+</div></details></article><article class="project-card" data-group="product" id="project-segmentation">
+<div class="project-top"><span class="project-category">Product analytics</span><span class="project-period">2024–2025</span></div>
+<h3>Improving segmentation for marketing automation</h3><p class="project-meta">RD Station <span>·</span> Delivered initiative</p>
+<p class="project-summary">Using product evidence to prioritize reliability, usability and the segmentation experience.</p><ul class="tech-tags" aria-label="Technical context"><li>Product analytics</li><li>Segmentation</li><li>Query performance</li><li>Customer data</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Product Manager · Product discovery and prioritization</dd><dt>Problem</dt><dd>Customer segmentation is fundamental to marketing automation; performance and reliability problems can prevent teams from confidently using audience filters.</dd><dt>Approach</dt><dd>Used product usage and reliability signals to prioritize improvements to segmentation and worked with engineering on the editor and query experience.</dd><dt>My contribution</dt><dd>Aligned the product improvements with customer needs and the technical work required to make segmentation more reliable.</dd><dt>Outcome</dt><dd>Improved the segmentation experience through an evidence-informed modernization initiative.</dd></dl>
+</div></details></article><article class="project-card" data-group="ai" id="project-legacy">
+<div class="project-top"><span class="project-category">Applied AI</span><span class="project-period">2026</span></div>
+<h3>AI-assisted discovery of a legacy system</h3><p class="project-meta">Professional practice <span>·</span> Initial documentation</p>
+<p class="project-summary">Using repository analysis to document the behavior and dependencies of a business-critical product.</p><ul class="tech-tags" aria-label="Technical context"><li>Claude</li><li>Git repositories</li><li>Data models</li><li>Business rules</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Product Manager · System discovery and documentation</dd><dt>Problem</dt><dd>A business-critical legacy product required significant changes, but existing documentation provided limited visibility into business rules and cross-feature dependencies.</dd><dt>Approach</dt><dd>Used Claude to analyze the Git repository and organize an initial documentation set by responsibility, affected screens, user roles and related data objects.</dd><dt>My contribution</dt><dd>Designed documentation for business readers and connected operational workflows to data-model relationships so that stakeholders could review potential impacts.</dd><dt>Outcome</dt><dd>Produced an initial map of responsibilities and data dependencies. Business validation and hands-on tests were planned as the next step; the AI-generated documentation was not treated as verified ground truth.</dd></dl>
+</div></details></article><article class="project-card" data-group="ai" id="project-dashboard">
+<div class="project-top"><span class="project-category">AI-assisted product operations</span><span class="project-period">2026</span></div>
+<h3>A decision-oriented product operations dashboard</h3><p class="project-meta">Personal workflow <span>·</span> Personal workflow</p>
+<p class="project-summary">Organizing daily information around projects, decisions and dependencies rather than activity volume.</p><ul class="tech-tags" aria-label="Technical context"><li>Claude</li><li>Email and calendar</li><li>Slack</li><li>Notion and Jira</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Product Manager · Workflow design</dd><dt>Problem</dt><dd>Relevant decisions, project updates and follow-ups were distributed across communication channels, documents, meetings and issue trackers.</dd><dt>Approach</dt><dd>Built a Claude-assisted monitoring workflow that groups information by project and objective, then separates decisions that depend on me from those owned by others.</dd><dt>My contribution</dt><dd>Designed the daily output around decision ownership and project context rather than a generic activity summary.</dd><dt>Outcome</dt><dd>Created a practical decision-support view for weekly product operations, helping organize priorities, dependencies and follow-ups.</dd></dl>
+</div></details></article><article class="project-card" data-group="ai" id="project-nlp">
+<div class="project-top"><span class="project-category">Data science and NLP</span><span class="project-period">2019–2021</span></div>
+<h3>Risk signals in public procurement documents</h3><p class="project-meta">Data Science Brigade <span>·</span> Delivered solution</p>
+<p class="project-summary">Applying natural language processing to surface potentially relevant patterns for auditors.</p><ul class="tech-tags" aria-label="Technical context"><li>NLP</li><li>Document analysis</li><li>Risk signals</li><li>Public procurement</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Product Data Manager</dd><dt>Problem</dt><dd>Auditors needed ways to analyze large volumes of public procurement documents and identify potentially relevant risk patterns.</dd><dt>Approach</dt><dd>Worked on an NLP solution that analyzed procurement documents and surfaced patterns for further review.</dd><dt>My contribution</dt><dd>Connected the auditing workflow with product and data requirements to support the development of a usable risk-signaling solution.</dd><dt>Outcome</dt><dd>Supported more efficient and comprehensive audits by helping users identify documents requiring further attention.</dd></dl>
+</div></details></article><article class="project-card" data-group="research" id="project-ontonas">
+<div class="project-top"><span class="project-category">Ontology engineering</span><span class="project-period">2026</span></div>
+<h3>OntoNAS: ontology for neural architecture search</h3><p class="project-meta">UFRGS / Ontobras <span>·</span> Conference presentation</p>
+<p class="project-summary">Formalizing concepts and relationships in Neural Architecture Search using an ontological foundation.</p><ul class="tech-tags" aria-label="Technical context"><li>UFO</li><li>gUFO / UFO-B</li><li>OWL</li><li>HermiT</li><li>Competency questions</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Research co-author</dd><dt>Problem</dt><dd>Neural Architecture Search has a complex terminology and domain structure that can benefit from explicit conceptual representation.</dd><dt>Approach</dt><dd>Contributed to a UFO-based ontology for NAS, with competency questions and reasoning as part of the ontology validation approach.</dd><dt>My contribution</dt><dd>Co-authored the research and contributed to the conceptual foundation of the ontology.</dd><dt>Outcome</dt><dd>The work, “OntoNAS: A UFO-Based Ontology for Neural Architecture Search,” was presented at Ontobras 2026.</dd></dl><p><a href="https://www.inf.ufrgs.br/ontobras/pt/19o-seminario-de-pesquisa-em-ontologias-no-brasil-ontobras-2026/" target="_blank" rel="noopener noreferrer">Conference website</a></p>
+</div></details></article><article class="project-card" data-group="research" id="project-ai-risk">
+<div class="project-top"><span class="project-category">Responsible AI</span><span class="project-period">2026–Present</span></div>
+<h3>Formalizing AI risks for system verification</h3><p class="project-meta">UFRGS · Master's research in progress</p>
+<p class="project-summary">Exploring how evidence about AI risks can inform machine-interpretable requirements and verification methods.</p><ul class="tech-tags" aria-label="Technical context"><li>Risk ontologies</li><li>IEEE 7007 / P7007.1</li><li>Knowledge graphs</li><li>Symbolic verification</li></ul>
+<details><summary>Read case study <span aria-hidden="true">+</span></summary><div class="project-detail">
+<dl><dt>My role</dt><dd>Master's researcher · Responsible AI and ontologies</dd><dt>Problem</dt><dd>Ethical principles and documented AI risks are not always expressed in a form that can directly support system requirements or verification.</dd><dt>Research approach</dt><dd>Investigate how risk evidence can be represented in an ontology and how that representation may support requirements, constraints and symbolic evaluation of AI system behavior.</dd><dt>My contribution</dt><dd>Develop the research problem, investigate relevant ontologies and verification approaches, and contribute to the IEEE P7007.1 Identification and Analysis subgroup.</dd><dt>Current status</dt><dd>Research in progress. The proposed verification approach is not presented as an implemented or empirically validated solution.</dd></dl>
+</div></details></article></div></div></section>
+<section id="focus"><div class="wrap"><h2 class="section-title">What I bring to product teams</h2><p class="intro">My background combines product management, software development and data science. I work with engineering and business teams to turn complex problems into clear priorities, grounded hypotheses and practical delivery decisions.</p><div class="cards">
+<article class="card"><h3>Product strategy &amp; execution</h3><p>Discovery, prioritization, roadmap design, cross-functional alignment and product outcomes across B2B SaaS.</p></article>
+<article class="card"><h3>Platforms &amp; integrations</h3><p>Connecting systems, managing interoperability and translating operational needs into scalable product capabilities.</p></article>
+<article class="card"><h3>Responsible AI &amp; research</h3><p>Studying AI risk, ethics and governance while exploring practical applications of AI in product workflows.</p></article>
+</div></div></section>
+<section id="experience"><div class="wrap"><h2 class="section-title">Professional experience</h2><p class="intro">A career at the intersection of business, product and technology.</p>
+<div class="timeline"><div class="timeline-nav" role="tablist" aria-label="Companies" aria-orientation="vertical">
+<button class="job-button" id="tab-aurum" role="tab" aria-selected="true" aria-controls="aurum"><strong>Aurum</strong><span>2026 – Present</span></button>
+<button class="job-button" id="tab-sesc" role="tab" aria-selected="false" aria-controls="sesc" tabindex="-1"><strong>Sesc/RS</strong><span>2025</span></button>
+<button class="job-button" id="tab-rd" role="tab" aria-selected="false" aria-controls="rd" tabindex="-1"><strong>RD Station</strong><span>Jun 2021 – Aug 2025</span></button>
+<button class="job-button" id="tab-ds" role="tab" aria-selected="false" aria-controls="ds" tabindex="-1"><strong>Data Science Brigade</strong><span>Oct 2019 – May 2021</span></button>
+<button class="job-button" id="tab-cappra" role="tab" aria-selected="false" aria-controls="cappra" tabindex="-1"><strong>Cappra Institute</strong><span>Feb – Oct 2019</span></button>
+<button class="job-button" id="tab-mconf" role="tab" aria-selected="false" aria-controls="mconf" tabindex="-1"><strong>Mconf</strong><span>Dec 2016 – Feb 2019</span></button>
+</div><div class="timeline-details">
+<article class="job-panel" id="aurum" role="tabpanel" aria-labelledby="tab-aurum" tabindex="0"><h3>Aurum</h3><p class="role">Senior Product Manager · Internal Platforms</p><p class="date">2026 – Present · Legal technology</p><ul><li>Drive cross-functional product initiatives focused on internal systems, integrations and operational efficiency.</li><li>Translate complex business processes into product and integration requirements, balancing business value, scalability, reliability and technical constraints.</li><li>Partner with engineering and business stakeholders to improve discovery, prioritization, delivery predictability and decision-making.</li><li>Identify opportunities to reduce operational friction through process automation, with a focus on measurable business value.</li></ul></article>
+<article class="job-panel" id="sesc" role="tabpanel" aria-labelledby="tab-sesc" tabindex="0"><h3>Sesc/RS</h3><p class="role">Market Intelligence Analyst</p><p class="date">2025</p><ul><li>Conducted market research and competitive analysis, turning data into insights and research products for public and internal stakeholders.</li></ul></article>
+<article class="job-panel" id="rd" role="tabpanel" aria-labelledby="tab-rd" tabindex="0"><h3>RD Station</h3><p class="role">Product Manager · Marketing SaaS</p><p class="date">June 2021 – August 2025</p><h4>Contact Management &amp; Customer Data · 2024–2025</h4><ul><li>Worked on contact identity, multichannel capabilities, data interoperability and segmentation, balancing customer needs, reliability and platform modernization.</li><li>Contributed to AI opportunity discovery and product strategy through the Catalisa.AI initiative.</li></ul><h4>Native Ecosystem Integrations · 2022–2023</h4><ul><li>Launched native integrations, including Shopify, to accelerate customer onboarding and strengthen the product ecosystem.</li><li>Delivered Campaign Manager for funnel analysis, supporting the commercialization and evolution of reporting capabilities.</li></ul><h4>Contact Qualification · 2021</h4><ul><li>Contributed to intelligent send-time optimization and engagement initiatives.</li></ul></article>
+<article class="job-panel" id="ds" role="tabpanel" aria-labelledby="tab-ds" tabindex="0"><h3>Data Science Brigade</h3><p class="role">Product Data Manager</p><p class="date">October 2019 – May 2021</p><ul><li>Developed an NLP-based solution for analyzing public procurement documents and identifying risk patterns, supporting more efficient and comprehensive audits.</li></ul></article>
+<article class="job-panel" id="cappra" role="tabpanel" aria-labelledby="tab-cappra" tabindex="0"><h3>Cappra Institute for Data Science</h3><p class="role">Product Data Manager</p><p class="date">February – October 2019</p><ul><li>Led a national field study with 40 retailers and developed an analytical maturity index to inform partnerships and capability building.</li></ul></article>
+<article class="job-panel" id="mconf" role="tabpanel" aria-labelledby="tab-mconf" tabindex="0"><h3>Mconf</h3><p class="role">Product Manager</p><p class="date">December 2016 – February 2019</p><ul><li>Led the go-to-market strategy for Elos.vc, including brand identity, messaging and strategic positioning for education and research.</li></ul></article>
+</div></div></div></section>
+<section id="research"><div class="wrap"><h2 class="section-title">Research &amp; professional contributions</h2><p class="intro">I am interested in how responsible AI can move from principles into practical design decisions, technical requirements and evaluation.</p><div class="research-grid">
+<article class="card"><p class="category">Academic research</p><h3>Master's research · UFRGS</h3><p>Artificial intelligence, ethics and ontologies, with a focus on risk representation and methods to support responsible AI system design and verification.</p></article>
+<article class="card"><p class="category">Standards</p><h3>IEEE P7007.1</h3><p>Co-lead of the Identification and Analysis subgroup, contributing to the review of documents and concepts relevant to ontologies for AI risks.</p></article>
+<article class="card"><p class="category">Publication</p><h3>OntoNAS · Ontobras 2026</h3><p>Co-author of “OntoNAS: A UFO-Based Ontology for Neural Architecture Search,” presented at the Brazilian Ontology Research Seminar.</p><p> <a href="https://www.inf.ufrgs.br/ontobras/pt/19o-seminario-de-pesquisa-em-ontologias-no-brasil-ontobras-2026/" target="_blank" rel="noopener noreferrer">Conference website</a></p></article>
+<article class="card"><p class="category">Knowledge sharing</p><h3>Teaching, mentoring &amp; writing</h3><p>Invited lecturer on AI ethics and governance at ESMAFE/RS, contributor to Produto na Prática das Mulheres de Produto, and mentor to women in product management.</p></article>
+</div></div></section>
+<section id="education"><div class="wrap"><h2 class="section-title">Education &amp; certifications</h2><ul class="list"><li><strong>Master's degree in progress</strong><span>Federal University of Rio Grande do Sul (UFRGS) · Artificial intelligence and ethics research</span></li><li><strong>Bachelor's degree in Business Administration</strong><span>Federal University of Rio Grande do Sul (UFRGS) · 2018</span></li><li><strong>Product Analytics</strong><span>Certification</span></li><li><strong>Introduction to Data Analytics on Google Cloud</strong><span>Certification</span></li></ul></div></section>
+<section id="contact" class="contact"><div class="wrap"><h2 class="section-title">Let's connect</h2><p>Interested in product strategy, SaaS ecosystems, systems integration or responsible AI? I'd be happy to exchange ideas.</p><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/kvmoura/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a><a class="btn secondary" href="mailto:kvargasmoura@gmail.com">Email me</a><a class="btn secondary" href="https://github.com/kvmoura" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Karina Moura</span><a href="#top">Back to top</a></div></footer>
+<script>
+(() => {
+ const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+ const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+ function select(index, focus = false) {
+   tabs.forEach((tab,i) => {
+     const active = i === index;
+     tab.setAttribute('aria-selected',String(active));
+     tab.tabIndex = active ? 0 : -1;
+     document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+   });
+   if (focus) tabs[index].focus();
+ }
+ tabs.forEach((tab,i) => {
+   tab.addEventListener('click',()=>select(i));
+   tab.addEventListener('keydown',event=>{
+     let next=i;
+     if (event.key==='ArrowDown'||event.key==='ArrowRight') next=(i+1)%tabs.length;
+     else if (event.key==='ArrowUp'||event.key==='ArrowLeft') next=(i-1+tabs.length)%tabs.length;
+     else if (event.key==='Home') next=0;
+     else if (event.key==='End') next=tabs.length-1;
+     else return;
+     event.preventDefault(); select(next,true);
+   });
+ });
+ if(tabs.length && panels.length===tabs.length) select(0);
+})();
 
-    <!-- Seção de destaque (Hero) -->
-    <section class="bg-gradient-to-b from-[#0f1021] via-[#171936] to-[#1b1e40] text-white py-16 text-center">
-        <div class="wrap">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Karina Moura</h1>
-            <p class="text-gray-300">
-                Senior Product Manager | Ética em IA | Inteligência de Mercado | Mentora<br>
-                Porto Alegre, Rio Grande do Sul, Brasil | 
-                <a href="mailto:kvargasmoura@gmail.com" class="text-indigo-300 hover:underline">kvargasmoura@gmail.com</a> | 
-                <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/kvmoura/" class="text-indigo-300 hover:underline">www.linkedin.com/in/kvmoura</a>
-            </p>
-        </div>
-    </section>
-
-    <!-- Resumo Profissional -->
-    <section class="py-10">
-        <div class="wrap">
-            <h2 class="text-2xl font-bold mb-4">Resumo Profissional</h2>
-            <p class="text-gray-700">Senior Product Manager com mais de 6 anos em SaaS e 8 anos em desenvolvimento de produtos baseados em dados. Líder comprovada na elaboração de estratégia de produto e na condução da inovação, da descoberta à entrega. Minha experiência se baseia em alavancar análise de produto, big data e inteligência de mercado para desenvolver soluções escaláveis. Tenho um forte histórico de traduzir desafios de negócios complexos em resultados claros e mensuráveis, garantindo alinhamento entre as equipes de engenharia, design e negócios.</p>
-        </div>
-    </section>
-
-    <!-- Habilidades Principais -->
-    <section class="py-10 bg-gray-100">
-        <div class="wrap">
-            <h2 class="text-2xl font-bold mb-4">Habilidades Principais de PM</h2>
-            <ul class="list-disc list-inside space-y-2 text-gray-700">
-                <li><strong>Estratégia de Produto:</strong> Definição de roteiros de produto, alinhamento com objetivos de negócios e identificação de oportunidades de mercado.</li>
-                <li><strong>Análise de Produto:</strong> Utilização de dados para informar decisões de produto, definir métricas de sucesso e mensurar impacto.</li>
-                <li><strong>Inteligência de Mercado:</strong> Condução de análise competitiva, compreensão de tendências de mercado e identificação de dores do cliente.</li>
-                <li><strong>Desenvolvimento de Produto Orientado por Dados:</strong> Liderança de iniciativas em interoperabilidade de dados, segmentação e modernização de plataformas.</li>
-                <li><strong>Metodologias Ágeis:</strong> Prática de Kanban com foco em entrega contínua e previsibilidade.</li>
-                <li><strong>Gestão de Stakeholders:</strong> Garantia de alinhamento e comunicação entre equipes multifuncionais.</li>
-                <li><strong>IA Aplicada:</strong> Liderança de projetos envolvendo IA/ML para aprimorar as capacidades do produto e resolver problemas de negócios complexos.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Experiência (Timeline interativa) -->
-    <section class="py-10">
-        <div class="wrap">
-            <h2 class="text-2xl font-bold mb-4">Experiência</h2>
-            <p class="text-gray-500 mb-6">Navegue pela minha jornada profissional interativamente. Clique em cada cargo para ver os detalhes.</p>
-            
-            <div class="timeline-container md:grid md:grid-cols-3 lg:grid-cols-4 md:gap-8">
-                <!-- Coluna da linha do tempo -->
-                <div class="jobs-list md:col-span-1 lg:col-span-1">
-                    <!-- Sesc/RS -->
-                    <div class="job-item relative py-2 pr-4 md:pr-0 cursor-pointer transition-all duration-300 hover:bg-gray-100 rounded-lg p-3" data-template-id="sesc">
-                        <span class="absolute left-0 md:left-[253px] top-4 w-3.5 h-3.5 rounded-full bg-purple-600 -translate-x-1/2"></span>
-                        <h3 class="text-lg font-semibold md:pl-0">Sesc/RS</h3>
-                        <time class="text-gray-500 text-sm">Set 2025 – Presente</time>
-                    </div>
-
-                    <!-- RD Station -->
-                    <div class="job-item relative py-2 pr-4 md:pr-0 cursor-pointer transition-all duration-300 hover:bg-gray-100 rounded-lg p-3" data-template-id="rd">
-                        <span class="absolute left-0 md:left-[253px] top-4 w-3.5 h-3.5 rounded-full bg-purple-600 -translate-x-1/2"></span>
-                        <h3 class="text-lg font-semibold md:pl-0">RD Station</h3>
-                        <time class="text-gray-500 text-sm">Jun 2021 – Ago 2025</time>
-                    </div>
-
-                    <!-- Data Science Brigade -->
-                    <div class="job-item relative py-2 pr-4 md:pr-0 cursor-pointer transition-all duration-300 hover:bg-gray-100 rounded-lg p-3" data-template-id="ds">
-                        <span class="absolute left-0 md:left-[253px] top-4 w-3.5 h-3.5 rounded-full bg-purple-600 -translate-x-1/2"></span>
-                        <h3 class="text-lg font-semibold md:pl-0">Data Science Brigade</h3>
-                        <time class="text-gray-500 text-sm">Out 2019 – Mai 2021</time>
-                    </div>
-
-                    <!-- Cappra Institute -->
-                    <div class="job-item relative py-2 pr-4 md:pr-0 cursor-pointer transition-all duration-300 hover:bg-gray-100 rounded-lg p-3" data-template-id="cappra">
-                        <span class="absolute left-0 md:left-[253px] top-4 w-3.5 h-3.5 rounded-full bg-purple-600 -translate-x-1/2"></span>
-                        <h3 class="text-lg font-semibold md:pl-0">Cappra Institute for Data Science</h3>
-                        <time class="text-gray-500 text-sm">Fev 2019 – Out 2019</time>
-                    </div>
-
-                    <!-- Mconf -->
-                    <div class="job-item relative py-2 pr-4 md:pr-0 cursor-pointer transition-all duration-300 hover:bg-gray-100 rounded-lg p-3" data-template-id="mconf">
-                        <span class="absolute left-0 md:left-[253px] top-4 w-3.5 h-3.5 rounded-full bg-purple-600 -translate-x-1/2"></span>
-                        <h3 class="text-lg font-semibold md:pl-0">Mconf</h3>
-                        <time class="text-gray-500 text-sm">Dez 2016 – Fev 2019</time>
-                    </div>
-                </div>
-
-                <!-- Painel de detalhes (coluna principal) -->
-                <div id="detail-panel" class="md:col-span-2 lg:col-span-3 bg-white p-6 rounded-2xl shadow-lg mt-8 md:mt-0">
-                    <h3 class="text-xl font-bold text-gray-800">Selecione uma empresa à esquerda</h3>
-                    <p class="text-gray-500 mt-2">Os cargos e resultados aparecerão aqui.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Templates para os detalhes de cada cargo -->
-    <template id="sesc-template">
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Pesquisa de Mercado</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Insights de Stakeholders</span>
-        </div>
-        <h3 class="text-2xl font-bold text-gray-800">Sesc/RS</h3>
-        <p class="text-gray-500 text-sm mb-4">Set 2025 – Presente</p>
-        <h4 class="text-lg font-bold text-gray-700">Analista de Mercado</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Análise de mercado e criação de novos produtos de pesquisa para stakeholders públicos e internos.</li>
-        </ul>
-    </template>
-
-    <template id="rd-template">
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="bg-green-100 text-green-700 font-semibold text-xs px-2 py-1 rounded-full border border-green-300">+9% MRR</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Catalisa.AI</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Identidade Multicanal</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Confiabilidade↑</span>
-        </div>
-        <h3 class="text-2xl font-bold text-gray-800">RD Station</h3>
-        <p class="text-gray-500 text-sm mb-4">Jun 2021 – Ago 2025</p>
-
-        <h4 class="text-lg font-bold text-gray-700 mt-6">Senior Product Manager — Customer Data Platform (Jan 2024 – Ago 2025)</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Liderou o <strong>Catalisa.AI</strong>, mapeando dores e tendências para guiar investimentos em IA e modernização da plataforma.</li>
-            <li>Redesenhou a lógica de identidade de leads para estratégia multicanal (dedup + entrada flexível).</li>
-            <li>Reestruturou o editor de segmentação para melhorar o desempenho e a confiabilidade das consultas.</li>
-        </ul>
-
-        <h4 class="text-lg font-bold text-gray-700 mt-6">Product Manager — Integrações Nativas do Ecossistema (Jan 2022 – Dez 2023)</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Lançou integrações nativas (ex: Shopify) reduzindo o churn e acelerando a conexão.</li>
-            <li>Entregou o <strong>Campaign Manager</strong> (análise de funil) gerando <strong>+9% MRR</strong>.</li>
-        </ul>
-
-        <h4 class="text-lg font-bold text-gray-700 mt-6">Product Manager — Qualificação de Contatos (Jun 2021 – Dez 2021)</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Contribuiu para o <strong>Envio Inteligente</strong>, otimizando o tempo de envio e o engajamento.</li>
-        </ul>
-    </template>
-
-    <template id="ds-template">
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Flags de Risco NLP</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Velocidade de Auditoria↑</span>
-        </div>
-        <h3 class="text-2xl font-bold text-gray-800">Data Science Brigade</h3>
-        <p class="text-gray-500 text-sm mb-4">Out 2019 – Mai 2021</p>
-        <h4 class="text-lg font-bold text-gray-700">Gerente de Dados de Produto</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Construiu uma solução de NLP para analisar documentos de licitação pública e sinalizar padrões de risco, possibilitando auditorias mais rápidas e abrangentes.</li>
-        </ul>
-    </template>
-
-    <template id="cappra-template">
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Índice IMA</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">40 Organizações</span>
-        </div>
-        <h3 class="text-2xl font-bold text-gray-800">Cappra Institute for Data Science</h3>
-        <p class="text-gray-500 text-sm mb-4">Fev 2019 – Out 2019</p>
-        <h4 class="text-lg font-bold text-gray-700">Gerente de Dados de Produto</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Liderou um estudo de campo nacional com 40 varejistas; criou o Índice de Maturidade Analítica (IMA) para priorizar parcerias e construção de capacidade.</li>
-        </ul>
-    </template>
-
-    <template id="mconf-template">
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Go-to-Market</span>
-            <span class="bg-gray-100 text-gray-700 font-semibold text-xs px-2 py-1 rounded-full border border-gray-300">Marca e Posicionamento</span>
-        </div>
-        <h3 class="text-2xl font-bold text-gray-800">Mconf</h3>
-        <p class="text-gray-500 text-sm mb-4">Dez 2016 – Fev 2019</p>
-        <h4 class="text-lg font-bold text-gray-700">Product Manager</h4>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
-            <li>Liderou a estratégia de go-to-market para Elos.vc: identidade de marca, mensagens e posicionamento estratégico para educação e pesquisa.</li>
-        </ul>
-    </template>
-
-    <!-- Educação e Certificações -->
-    <section class="py-10 bg-gray-100">
-        <div class="wrap">
-            <h2 class="text-2xl font-bold mb-4">Formação & Certificações</h2>
-            <ul class="list-disc list-inside space-y-2 text-gray-700">
-                <li><strong>Mestrado</strong> — Inteligência Artificial, Robótica, Ética, Universidade Federal do Rio Grande do Sul (Conclusão Prevista Dez 2027)</li>
-                <li><strong>Product Analytics</strong> — Certificação</li>
-                <li><strong>Introduction to Data Analytics on Google Cloud</strong> — Certificação</li>
-                <li><strong>Idiomas:</strong> Português (Nativo), Inglês (Profissional Completo)</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Seção de Contato -->
-    <section id="contact" class="py-10">
-        <div class="wrap">
-            <h2 class="text-2xl font-bold mb-4">Contato</h2>
-            <p class="text-gray-700">Email: <a href="mailto:kvargasmoura@gmail.com" class="text-purple-600 hover:underline">kvargasmoura@gmail.com</a></p>
-            <p class="text-gray-700">LinkedIn: <a href="https://www.linkedin.com/in/kvmoura/" target="_blank" rel="noopener" class="text-purple-600 hover:underline">www.linkedin.com/in/kvmoura</a></p>
-        </div>
-    </section>
-
-    <!-- Rodapé -->
-    <footer class="bg-gray-900 text-gray-400 py-6 text-center mt-6">
-        <div class="wrap">© 2025 Karina Moura</div>
-    </footer>
-
-    <!-- Script para a funcionalidade interativa -->
-    <script>
-        const detailPanel = document.getElementById('detail-panel');
-        const jobItems = document.querySelectorAll('.job-item');
-
-        function selectJob(el) {
-            jobItems.forEach(item => item.classList.remove('bg-gray-200', 'font-bold'));
-            el.classList.add('bg-gray-200', 'font-bold');
-
-            const templateId = el.dataset.templateId;
-            const template = document.getElementById(templateId + '-template');
-            
-            if (template) {
-                detailPanel.innerHTML = template.innerHTML;
-            }
-        }
-
-        // Adiciona eventos de clique a todos os itens da linha do tempo
-        jobItems.forEach(item => {
-            item.addEventListener('click', () => selectJob(item));
-        });
-
-        // Seleciona o primeiro item ao carregar a página
-        window.addEventListener('DOMContentLoaded', () => {
-            if (jobItems.length > 0) {
-                selectJob(jobItems[0]);
-            }
-        });
-    </script>
+(() => {
+ const filters = [...document.querySelectorAll('[data-filter]')];
+ const projects = [...document.querySelectorAll('.project-card')];
+ filters.forEach(button => button.addEventListener('click', () => {
+   const category = button.dataset.filter;
+   filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+   projects.forEach(project => project.hidden = category !== 'all' && project.dataset.group !== category);
+ }));
+})();
+</script>
 </body>
 </html>
