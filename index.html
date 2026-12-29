@@ -64,10 +64,49 @@ header nav a[aria-current="location"]{color:var(--purple);border-bottom-color:va
 .case-flow.proposed .flow-step{border-style:dashed}
 @media(max-width:400px){.flow-steps{grid-template-columns:1fr;gap:12px}.flow-step{min-height:0;padding:9px 12px;text-align:left;display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}.flow-step small{margin:0}.flow-step:not(:last-child)::after{content:"↓";top:auto;right:50%;bottom:-13px;transform:translateX(50%);font-size:.9rem}}
 @media print{.case-flow{break-inside:avoid}}
+
+/* A day in product — accessible, responsive routine timeline */
+.day-nav-short{display:none}
+#my-day{background:#fff}
+.day-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:26px;align-items:start}
+.day-routines{margin:0;padding:0;list-style:none;display:grid;gap:14px;position:relative}
+.day-routines::before{content:"";position:absolute;left:18px;top:19px;bottom:25px;width:2px;background:#d9d3f8}
+.day-routine{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start}
+.day-marker{position:relative;width:38px;height:38px;border:1px solid #d9d3f8;background:#eeebff;color:#5441ba;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:750;z-index:1}
+.day-routine-body{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.day-phase{font-size:.72rem;line-height:1.3;text-transform:uppercase;letter-spacing:.045em;color:var(--purple);font-weight:750;margin:0 0 5px}
+.day-routine h3{font-size:1.1rem;letter-spacing:-.02em;line-height:1.35;margin:0 0 7px}
+.day-routine-body>p:not(.day-phase){margin:0;color:var(--muted);font-size:.94rem}
+.day-routine-output{display:block;margin-top:10px;font-size:.82rem;line-height:1.5;color:#4232a4;font-weight:620}
+.day-aside{background:var(--dark);color:#fff;border-radius:14px;padding:24px}
+.day-aside h3{font-size:1.24rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 9px}
+.day-aside>p{font-size:.9rem;color:#d6d9ed;margin:0 0 16px}
+.day-sources{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 18px}
+.day-sources li{font-size:.77rem;padding:4px 8px;border:1px solid #686b89;border-radius:5px;background:#292b4a;color:#f2f2ff}
+.day-processing{display:grid;gap:7px;text-align:center}
+.day-node{padding:10px 9px;border:1px solid #535671;background:#252746;border-radius:8px;font-size:.9rem;font-weight:650;line-height:1.4}
+.day-node small{display:block;color:#c1c5e4;font-size:.72rem;font-weight:400;margin-top:4px}
+.day-arrow{color:var(--teal);font-size:1.1rem;line-height:1;font-weight:750}
+.day-branches{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.day-branches .day-node{font-size:.8rem;border-color:#8681bd;background:#37345d}
+.day-aside .day-note{font-size:.84rem;line-height:1.55;color:#d6d9ed;margin:17px 0 0;padding-top:16px;border-top:1px solid #575975}
+@media(max-width:960px){.day-nav-full{display:none}.day-nav-short{display:inline}}
+@media(max-width:760px){
+ header nav{display:flex;gap:4px;justify-content:space-between;flex-wrap:nowrap}
+ header nav a{font-size:clamp(.65rem,2.7vw,.84rem);min-height:42px}
+ .day-layout{grid-template-columns:1fr;gap:19px}
+ .day-routine{grid-template-columns:32px minmax(0,1fr);gap:10px}
+ .day-marker{width:32px;height:32px}
+ .day-routines::before{left:15px}
+ .day-routine-body{padding:14px 15px}
+ .day-aside{padding:20px}
+}
+@media(max-width:320px){header .wrap{padding-inline:8px}header nav{gap:2px}header nav a{font-size:.62rem}}
+@media print{.day-layout{display:block}.day-aside{background:#fff;color:#182036;border:1px solid #dce1ed;margin-top:12px}.day-aside p,.day-aside .day-note,.day-node small{color:#526176}.day-node,.day-branches .day-node,.day-sources li{background:#fff;color:#182036;border-color:#dce1ed}.day-routine{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">Karina Moura</a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#top">Karina Moura</a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#my-day" aria-label="One Day With Me"><span class="day-nav-full">One Day With Me</span><span class="day-nav-short" aria-hidden="true">My day</span></a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
 <section class="hero" id="top"><div class="wrap hero-grid">
 <div><p class="eyebrow">Product strategy · SaaS · Responsible AI</p><h1>Karina Moura</h1><h2>Senior Product Manager</h2><p>I work at the intersection of product strategy, software and business operations. Here is a selection of real projects that show how I approach complex systems, make technical trade-offs and translate evidence into product decisions.</p><div class="actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn secondary" href="https://www.linkedin.com/in/kvmoura/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
 <aside class="hero-aside"><dl><dt>Currently</dt><dd>Senior Product Manager · Aurum</dd><dt>Research</dt><dd>Master's student · UFRGS</dd><dt>Standards</dt><dd>IEEE P7007.1 working group</dd><dt>Based in</dt><dd>Porto Alegre, Brazil</dd></dl></aside>
@@ -145,6 +184,29 @@ header nav a[aria-current="location"]{color:var(--purple);border-bottom-color:va
 <article class="card"><h3>Platforms &amp; integrations</h3><p>Connecting systems, managing interoperability and translating operational needs into scalable product capabilities.</p></article>
 <article class="card"><h3>Responsible AI &amp; research</h3><p>Studying AI risk, ethics and governance while exploring practical applications of AI in product workflows.</p></article>
 </div></div></section>
+
+<section id="my-day"><div class="wrap">
+<h2 class="section-title">One Day With Me</h2>
+<p class="intro">My product routine is organized around decisions, not meetings. Here is a representative workday: how I turn information into priorities, align teams and move delivery forward. The order varies with the projects and the decisions they require.</p>
+<div class="day-layout">
+<ol class="day-routines" aria-label="Typical product management routines">
+<li class="day-routine"><span class="day-marker" aria-hidden="true">1</span><div class="day-routine-body"><p class="day-phase">Start of the day</p><h3>Build a clear picture of what matters</h3><p>I review a Claude-assisted dashboard that brings together email, calendar, Slack, Notion updates, meeting transcripts and Jira. Information is grouped by project and objective, with a focus on changes and dependencies rather than a generic summary.</p><span class="day-routine-output">Output: a consolidated view of active projects and their context.</span></div></li>
+<li class="day-routine"><span class="day-marker" aria-hidden="true">2</span><div class="day-routine-body"><p class="day-phase">Prioritization</p><h3>Separate decisions from activities</h3><p>I distinguish decisions that depend on me from decisions owned by others. I connect priorities to project objectives, key results and business impact, identify dependencies, and decide what needs attention or alignment.</p><span class="day-routine-output">Output: decisions to make, follow-ups and actionable priorities.</span></div></li>
+<li class="day-routine"><span class="day-marker" aria-hidden="true">3</span><div class="day-routine-body"><p class="day-phase">Discovery &amp; refinement</p><h3>Translate complex problems into product decisions</h3><p>I work with business stakeholders and engineering to understand workflows, business rules, technical dependencies and constraints. In integrations, that can mean comparing event volumes with API limits or clarifying which rules belong in each system.</p><span class="day-routine-output">Output: clarified scope, requirements and technical trade-offs.</span></div></li>
+<li class="day-routine"><span class="day-marker" aria-hidden="true">4</span><div class="day-routine-body"><p class="day-phase">Alignment &amp; execution</p><h3>Move initiatives forward</h3><p>I align priorities across teams, evaluate delivery risks and unblock decisions within my scope. I focus on the value of each increment and the operational implications of a change, not simply whether work has moved across a board.</p><span class="day-routine-output">Output: aligned next steps, priorities and visible dependencies.</span></div></li>
+<li class="day-routine"><span class="day-marker" aria-hidden="true">5</span><div class="day-routine-body"><p class="day-phase">Follow-through</p><h3>Keep decisions and progress visible</h3><p>I use project documentation and delivery tracking to keep decisions, open questions and follow-ups connected to the initiative's objective. This provides continuity for the next cycle of review and prioritization.</p><span class="day-routine-output">Output: documented decisions and a clear basis for the next workday.</span></div></li>
+</ol>
+<aside class="day-aside" aria-label="My decision-support workflow"><h3>How I use AI in my routine</h3><p>A practical decision-support workflow I built with Claude.</p>
+<ul class="day-sources" aria-label="Information sources"><li>Email</li><li>Calendar</li><li>Slack</li><li>Notion &amp; KRs</li><li>Meeting transcripts</li><li>Jira</li></ul>
+<div class="day-processing">
+<div class="day-node">Claude-assisted synthesis<small>Group signals by project and objective</small></div>
+<span class="day-arrow" aria-hidden="true">↓</span>
+<div class="day-branches"><div class="day-node">My decisions<small>What depends on me</small></div><div class="day-node">Other decisions<small>What depends on others</small></div></div>
+<span class="day-arrow" aria-hidden="true">↓</span>
+<div class="day-node">Product priorities<small>Review, align and follow through</small></div>
+</div><p class="day-note">AI helps organize information. I remain responsible for interpreting the evidence, making product decisions and aligning with the people involved.</p>
+</aside></div>
+</div></section>
 <section id="experience"><div class="wrap"><h2 class="section-title">Professional experience</h2><p class="intro">A career at the intersection of business, product and technology.</p>
 <div class="timeline"><div class="timeline-nav" role="tablist" aria-label="Companies" aria-orientation="vertical">
 <button class="job-button" id="tab-aurum" role="tab" aria-selected="true" aria-controls="aurum"><strong>Aurum</strong><span>2026 – Present</span></button>
